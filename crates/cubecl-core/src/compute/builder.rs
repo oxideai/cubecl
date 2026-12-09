@@ -142,9 +142,11 @@ impl KernelBuilder {
     }
 
     pub fn new(mut settings: KernelSettings) -> Self {
-        settings.debug_info = CubeClRuntimeConfig::get()
-            .compilation
-            .resolve_debug_info(settings.debug_info);
+        if !settings.exact_debug_info {
+            settings.debug_info = CubeClRuntimeConfig::get()
+                .compilation
+                .resolve_debug_info(settings.debug_info);
+        }
 
         Self {
             scope: Scope::root(settings.clone()),

@@ -186,6 +186,8 @@ pub struct KernelSettings {
     pub kernel_name: String,
     /// The source-level debug data to include
     pub debug_info: DebugInfo,
+    /// Whether `debug_info` is used as given, not raised to the cargo profile's level.
+    pub exact_debug_info: bool,
     /// CUDA Cluster dim, if any
     pub cluster_dim: Option<Dim3>,
     /// Execution mode
@@ -203,6 +205,7 @@ impl KernelSettings {
             address_type,
             kernel_name: String::new(),
             debug_info: DebugInfo::None,
+            exact_debug_info: false,
             cluster_dim: None,
             execution_mode,
             float_contraction: FloatContraction::Allowed,
@@ -234,6 +237,15 @@ impl KernelSettings {
     #[must_use]
     pub fn debug_symbols(self) -> Self {
         self.debug_info(DebugInfo::Full)
+    }
+
+    /// Include no debug data, whatever the cargo profile asks for, so the source does not
+    /// depend on the profile.
+    #[must_use]
+    pub fn no_debug_info(mut self) -> Self {
+        self.debug_info = DebugInfo::None;
+        self.exact_debug_info = true;
+        self
     }
 
     /// Set the source-level debug data to include.
