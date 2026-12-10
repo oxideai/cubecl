@@ -53,7 +53,9 @@ impl Pass for AllocateSharedMemoryBlockPass {
         let mut rewriter = IRRewriter::<DummyListener>::default();
         let op = op.dyn_op(ctx).downcast::<FuncOp>().unwrap();
 
-        let allocs = analysis.allocations.values().copied().collect::<Vec<_>>();
+        let mut allocs = analysis.allocations.values().copied().collect::<Vec<_>>();
+        // The map's order varies between processes; offset order keeps the kernel text stable.
+        allocs.sort_by_key(|it| it.offset);
 
         if !analysis.allocations.is_empty() {
             let size = allocs.iter().map(|it| it.end(ctx)).max().unwrap();
