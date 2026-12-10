@@ -515,6 +515,19 @@ impl<Marker: 'static> ErfNativeExpand for DynamicScalar<Marker> {
     }
 }
 
+impl<Marker: 'static> Erfc for DynamicScalar<Marker> {}
+impl<Marker: 'static> ErfcNativeExpand for DynamicScalar<Marker> {
+    fn __expand_native_erfc(scope: &Scope, input: ExpandValue) -> ExpandValue {
+        f32::__expand_native_erfc(scope, input)
+    }
+}
+impl<Marker: 'static> ErfInv for DynamicScalar<Marker> {}
+impl<Marker: 'static> ErfInvNativeExpand for DynamicScalar<Marker> {
+    fn __expand_native_erf_inv(scope: &Scope, input: ExpandValue) -> ExpandValue {
+        f32::__expand_native_erf_inv(scope, input)
+    }
+}
+
 impl<Marker: 'static> Exp for DynamicScalar<Marker> {}
 impl<Marker: 'static> ExpNativeExpand for DynamicScalar<Marker> {
     fn __expand_native_exp(scope: &Scope, input: ExpandValue) -> ExpandValue {

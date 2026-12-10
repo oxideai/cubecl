@@ -200,6 +200,8 @@ const_eval!(TruncOp, {
 });
 
 pure_unop!("math.erf", ErfOp);
+pure_unop!("math.erfc", ErfcOp);
+pure_unop!("math.erfinv", ErfInvOp);
 // Unstable as of now, don't want to make a buggy version myself
 // const_eval!(ErfOp, {
 //     FloatAttr(f16, bf16, f32, f64): |inp| inp.erf(),

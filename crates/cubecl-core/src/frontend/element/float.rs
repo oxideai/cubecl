@@ -54,6 +54,8 @@ pub trait Float:
     + ScalarCeil
     + ScalarTrunc
     + ScalarErf
+    + ScalarErfc
+    + ScalarErfInv
     + ScalarRecip
     + ScalarMagnitude
     + Normalize

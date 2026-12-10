@@ -8,17 +8,18 @@ use cubecl_core::{
         bitwise::{BitwiseNotOp, BytePermuteOp, FindFirstSetOp},
         cmp::{FClampOp, SClampOp, UClampOp},
         math::{
-            ArcCoshOp, ArcSinhOp, ArcTanhOp, CbrtOp, CosOp, DegreesOp, Dp4aOp, ErfOp, ExpOp,
-            Expm1Op, FModFloorOp, HypotOp, Log1pOp, LogOp, PowiOp, RadiansOp, RcbrtOp, RecipOp,
-            RhypotOp, RsqrtOp, SModFloorOp, SMulHiOp, SNegOp, SinOp, TanhOp, UMulHiOp,
+            ArcCoshOp, ArcSinhOp, ArcTanhOp, CbrtOp, CosOp, DegreesOp, Dp4aOp, ErfInvOp, ErfOp,
+            ErfcOp, ExpOp, Expm1Op, FModFloorOp, HypotOp, Log1pOp, LogOp, PowiOp, RadiansOp,
+            RcbrtOp, RecipOp, RhypotOp, RsqrtOp, SModFloorOp, SMulHiOp, SNegOp, SinOp, TanhOp,
+            UMulHiOp,
         },
         vector::{FDotOp, MagnitudeOp, NormalizeOp, SDotOp, UDotOp},
     },
     prelude::{
         polyfills::{
-            cbrt, erf, expand_byte_permute_polyfill, expand_dp4a_polyfill, expand_himul_sim,
-            expand_s_himul_64, expand_u_himul_64, expm1, inverse_cbrt, log1p, powi_int, recip,
-            to_degrees, to_radians,
+            cbrt, erf, erf_inv, erfc, expand_byte_permute_polyfill, expand_dp4a_polyfill,
+            expand_himul_sim, expand_s_himul_64, expand_u_himul_64, expm1, inverse_cbrt, log1p,
+            powi_int, recip, to_degrees, to_radians,
         },
         *,
     },
@@ -185,6 +186,8 @@ lower_unary_math_arith!(RsqrtOp => inverse_sqrt);
 lower_unary_math_arith!(CbrtOp => cbrt);
 lower_unary_math_arith!(RcbrtOp => inverse_cbrt);
 lower_unary_math_arith!(ErfOp => erf);
+lower_unary_math_arith!(ErfcOp => erfc);
+lower_unary_math_arith!(ErfInvOp => erf_inv);
 lower_unary_math_arith!(RecipOp => recip);
 
 #[cube]

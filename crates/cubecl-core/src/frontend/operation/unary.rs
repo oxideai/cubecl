@@ -418,6 +418,8 @@ define_unary_func!(Floor, floor, FloorOp, f16, bf16, flex32, tf32, f32, f64);
 define_unary_func!(Ceil, ceil, CeilOp, f16, bf16, flex32, tf32, f32, f64);
 define_unary_func!(Trunc, trunc, TruncOp, f16, bf16, flex32, tf32, f32, f64);
 define_unary_func!(Erf, erf, ErfOp, f16, bf16, flex32, tf32, f32, f64);
+define_unary_func!(Erfc, erfc, ErfcOp, f16, bf16, flex32, tf32, f32, f64);
+define_unary_func!(ErfInv, erf_inv, ErfInvOp, f16, bf16, flex32, tf32, f32, f64);
 define_unary_func!(Recip, recip, RecipOp, f16, bf16, flex32, tf32, f32, f64);
 
 define_unary_func_scalar_out!(Magnitude, magnitude);

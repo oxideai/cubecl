@@ -201,6 +201,8 @@ lower_unop!(math::Expm1Op, expm1);
 lower_unop!(math::CbrtOp, cbrt);
 lower_unop!(math::RcbrtOp, inverse_cbrt);
 lower_unop!(math::ErfOp, erf);
+lower_unop!(math::ErfcOp, erfc);
+lower_unop!(math::ErfInvOp, erf_inv);
 lower_binop!(math::HypotOp, hypot);
 lower_binop!(math::RhypotOp, rhypot);
 

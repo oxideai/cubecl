@@ -113,6 +113,64 @@ fn erf_positive<F: Float, N: Size>(x: Vector<F, N>) -> Vector<F, N> {
     one - (tmp * t * (-x * x).exp())
 }
 
+/// The complementary error function, from the same approximation as [`erf`] without the
+/// cancellation in `1 - erf(x)` for large `x`.
+#[cube]
+pub fn erfc<F: Float, N: Size>(x: Vector<F, N>) -> Vector<F, N> {
+    let a = x.abs();
+    let one = Vector::new(F::new(1.0));
+    let t = one / (one + Vector::new(F::new(0.3275911)) * a);
+    let tmp = ((((Vector::new(F::new(1.0614054)) * t + Vector::new(F::new(-1.453152))) * t)
+        + Vector::new(F::new(1.4214137)))
+        * t
+        + Vector::new(F::new(-0.28449674)))
+        * t
+        + Vector::new(F::new(0.2548296));
+    let tail = tmp * t * (-a * a).exp();
+    select_many(
+        x.less_than(&Vector::new(F::new(0.0))),
+        Vector::new(F::new(2.0)) - tail,
+        tail,
+    )
+}
+
+/// The inverse error function, from M. Giles, "Approximating the erfinv function", GPU
+/// Computing Gems Jade Edition, 2011 (single-precision version).
+#[cube]
+pub fn erf_inv<F: Float, N: Size>(x: Vector<F, N>) -> Vector<F, N> {
+    let one = Vector::new(F::new(1.0));
+    let w = -((one - x) * (one + x)).ln();
+
+    let c = w - Vector::new(F::new(2.5));
+    let mut central = Vector::new(F::new(2.810_226_36e-8));
+    central = Vector::new(F::new(3.432_739_39e-7)) + central * c;
+    central = Vector::new(F::new(-3.523_387_7e-6)) + central * c;
+    central = Vector::new(F::new(-4.391_506_54e-6)) + central * c;
+    central = Vector::new(F::new(2.185_808_7e-4)) + central * c;
+    central = Vector::new(F::new(-1.253_725_03e-3)) + central * c;
+    central = Vector::new(F::new(-4.177_681_64e-3)) + central * c;
+    central = Vector::new(F::new(2.466_407_27e-1)) + central * c;
+    central = Vector::new(F::new(1.501_409_41)) + central * c;
+
+    let t = w.sqrt() - Vector::new(F::new(3.0));
+    let mut tail = Vector::new(F::new(-2.002_142_57e-4));
+    tail = Vector::new(F::new(1.009_505_58e-4)) + tail * t;
+    tail = Vector::new(F::new(1.349_343_22e-3)) + tail * t;
+    tail = Vector::new(F::new(-3.673_428_44e-3)) + tail * t;
+    tail = Vector::new(F::new(5.739_507_73e-3)) + tail * t;
+    tail = Vector::new(F::new(-7.622_461_3e-3)) + tail * t;
+    tail = Vector::new(F::new(9.438_870_47e-3)) + tail * t;
+    tail = Vector::new(F::new(1.001_674_06)) + tail * t;
+    tail = Vector::new(F::new(2.832_976_82)) + tail * t;
+
+    let p = select_many(w.less_than(&Vector::new(F::new(5.0))), central, tail) * x;
+    select_many(
+        x.abs().equal(&one),
+        x * Vector::new(F::new(f64::INFINITY)),
+        p,
+    )
+}
+
 #[cube]
 fn himul_i64<I: Int, N: Size>(lhs: Vector<I, N>, rhs: Vector<I, N>) -> Vector<I, N> {
     let shift = Vector::new(32);

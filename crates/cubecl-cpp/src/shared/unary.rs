@@ -1,6 +1,8 @@
 use cubecl_core::{
     self as cubecl,
-    frontend::polyfills::{cbrt, erf, inverse_cbrt, log1p, recip, to_degrees, to_radians},
+    frontend::polyfills::{
+        cbrt, erf, erf_inv, erfc, inverse_cbrt, log1p, recip, to_degrees, to_radians,
+    },
     ir::{
         dialect::{
             atomic::AtomicLoadOp,
@@ -123,6 +125,9 @@ function!(RoundOp, "rint", packable, no_msl_bfloat);
 // function!(FastTanhOp, "__tanhf", false);
 
 function!(ErfOp, "erf", no_half);
+// CUDA resolves the float overloads to libdevice's `erfcf` and `erfinvf`.
+function!(ErfcOp, "erfc", no_half);
+function!(ErfInvOp, "erfinv", no_half);
 function!(Log1pOp, "log1p", no_half);
 
 shared_op_with_out!(SAbsOp, |op, ctx| {
@@ -352,6 +357,8 @@ lower_unop!(TrailingZerosBitsOp, trailing_zeros, |_, ctx| {
     matches!(ctx.target(), Target::Cuda | Target::Hip)
 });
 lower_unop!(ErfOp, erf, |_, ctx| ctx.target() == Target::Metal);
+lower_unop!(ErfcOp, erfc, |_, ctx| ctx.target() == Target::Metal);
+lower_unop!(ErfInvOp, erf_inv, |_, ctx| ctx.target() == Target::Metal);
 // MSL has no cube root. `rcbrt` is a CUDA extension HIP only declares for `double`, so a float
 // call there would go through `double`.
 lower_unop!(CbrtOp, cbrt, |_, ctx| ctx.target() == Target::Metal);

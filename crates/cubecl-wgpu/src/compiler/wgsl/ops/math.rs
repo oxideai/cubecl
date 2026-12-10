@@ -161,6 +161,8 @@ wgsl_op_with_out!(WgslTanhOp; |op, ctx| {
 });
 
 lower_unop!(ErfOp, erf);
+lower_unop!(ErfcOp, erfc);
+lower_unop!(ErfInvOp, erf_inv);
 lower_unop!(Log1pOp, log1p);
 lower_unop!(Expm1Op, expm1);
 lower_unop!(CbrtOp, cbrt);
